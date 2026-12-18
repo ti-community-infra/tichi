@@ -71,7 +71,7 @@ export async function getServerSideProps(ctx) {
   );
 
   if (ownersEndpoint === null) {
-    throw new Error(`Can not find the owners endpoint of the ${org}/${repo}.`);
+    return { notFound: true };
   }
 
   let owners;
